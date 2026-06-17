@@ -1,0 +1,191 @@
+import React from 'react';
+import { Pencil, Trash2 } from 'lucide-react';
+import StatusBadge from './StatusBadge';
+
+/**
+ * @typedef {Object} Lead
+ * @property {string} id - Unique identifier
+ * @property {string} name - Contact full name
+ * @property {string} company - Company name
+ * @property {string} email - Email address
+ * @property {string} [phone] - Phone number
+ * @property {string} status - Pipeline status
+ * @property {string} source - Lead source channel
+ * @property {string} date - Date added
+ */
+
+/**
+ * Formats a date string into a short, locale-aware format.
+ * Falls back to the raw string if parsing fails.
+ *
+ * @param {string} dateStr - ISO date string
+ * @returns {string} e.g. "Jun 14, 2025"
+ */
+const formatDate = (dateStr) => {
+  try {
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return dateStr;
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  } catch {
+    return dateStr;
+  }
+};
+
+/**
+ * @typedef {Object} LeadTableProps
+ * @property {Lead[]} leads - Array of lead objects to display
+ * @property {(lead: Lead) => void} onEdit - Edit callback
+ * @property {(id: string) => void} onDelete - Delete callback
+ */
+
+/**
+ * LeadTable renders all leads in a full-width responsive table.
+ *
+ * Columns: Name, Company, Status, Email, Source, Date Added, Actions.
+ * Includes avatar initials in the Name column, StatusBadge for status,
+ * and hover-reveal edit/delete actions.
+ *
+ * Designed for the desktop view; on smaller screens the table container
+ * scrolls horizontally to maintain readability.
+ *
+ * @param {LeadTableProps} props
+ * @returns {React.ReactElement}
+ */
+const LeadTable = ({ leads = [], onEdit, onDelete }) => {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+      {/* Horizontal scroll wrapper for narrow viewports */}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left min-w-[800px]">
+          {/* Column headers */}
+          <thead>
+            <tr className="border-b border-slate-100 bg-slate-50/50">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                Name
+              </th>
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                Company
+              </th>
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                Status
+              </th>
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                Email
+              </th>
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                Source
+              </th>
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                Date Added
+              </th>
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-right">
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <tbody className="divide-y divide-slate-50">
+            {leads.length === 0 ? (
+              /* Empty state row */
+              <tr>
+                <td
+                  colSpan={7}
+                  className="px-6 py-16 text-center text-sm text-slate-400"
+                >
+                  No leads found. Add your first lead to get started.
+                </td>
+              </tr>
+            ) : (
+              leads.map((lead) => {
+                // Generate initials from the lead's name
+                const initials = lead.name
+                  ?.split(' ')
+                  .map((w) => w[0])
+                  .join('')
+                  .substring(0, 2)
+                  .toUpperCase() || '?';
+
+                return (
+                  <tr
+                    key={lead.id}
+                    className="group hover:bg-slate-50/50 transition-colors duration-150"
+                  >
+                    {/* Name cell with avatar */}
+                    <td className="px-6 py-3.5 whitespace-nowrap">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-[11px] font-bold shrink-0 shadow-sm shadow-blue-500/15">
+                          {initials}
+                        </div>
+                        <span className="text-sm font-medium text-slate-800">
+                          {lead.name}
+                        </span>
+                      </div>
+                    </td>
+
+                    {/* Company */}
+                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-600">
+                      {lead.company}
+                    </td>
+
+                    {/* Status badge */}
+                    <td className="px-6 py-3.5 whitespace-nowrap">
+                      <StatusBadge status={lead.status} />
+                    </td>
+
+                    {/* Email */}
+                    <td className="px-6 py-3.5 whitespace-nowrap">
+                      <a
+                        href={`mailto:${lead.email}`}
+                        className="text-sm text-slate-500 hover:text-blue-600 transition-colors"
+                      >
+                        {lead.email}
+                      </a>
+                    </td>
+
+                    {/* Source */}
+                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-500">
+                      {lead.source}
+                    </td>
+
+                    {/* Date added */}
+                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-500">
+                      {formatDate(lead.date)}
+                    </td>
+
+                    {/* Action buttons */}
+                    <td className="px-6 py-3.5 whitespace-nowrap text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => onEdit(lead)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150"
+                          aria-label={`Edit ${lead.name}`}
+                          title="Edit lead"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => onDelete(lead.id)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-all duration-150"
+                          aria-label={`Delete ${lead.name}`}
+                          title="Delete lead"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default LeadTable;
