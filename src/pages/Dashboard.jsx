@@ -33,7 +33,7 @@ const Dashboard = () => {
 
   // ── Dynamic stats calculations ────────────────────────────
   const totalLeads = leads.length;
-  
+
   // Count leads in active advanced pipeline stages (qualified stages)
   const qualifiedLeads = leads.filter((lead) =>
     ['Meeting Scheduled', 'Proposal Sent', 'Won'].includes(lead.status)
