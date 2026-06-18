@@ -36,16 +36,16 @@ const FilterBar = ({ activeFilter, onFilterChange, leads = [] }) => {
             key={filter}
             type="button"
             onClick={() => onFilterChange(filter)}
-            className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all duration-300 cursor-pointer ${
+            className={`px-4 py-2.5 md:py-2 text-xs font-semibold rounded-full border transition-all duration-300 cursor-pointer min-h-[44px] md:min-h-0 flex items-center justify-center ${
               isActive
                 ? 'bg-blue-600 border-blue-600 text-white shadow-sm shadow-blue-500/20'
-                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600'
             }`}
           >
             <span>{filter}</span>
             <span
               className={`ml-1 transition-colors duration-300 ${
-                isActive ? 'text-blue-100 font-medium' : 'text-slate-400 font-normal'
+                isActive ? 'text-blue-100 font-medium' : 'text-slate-400 dark:text-slate-550 font-normal'
               }`}
             >
               ({count})

@@ -64,22 +64,22 @@ const QuickActions = () => {
       case 'primary':
         return 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30';
       case 'secondary':
-        return 'bg-slate-800 hover:bg-slate-900 text-white shadow-sm';
+        return 'bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white shadow-sm';
       case 'outline':
-        return 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm hover:border-slate-300';
+        return 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/50 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-slate-300 dark:hover:border-slate-600';
       default:
         return '';
     }
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm p-6 transition-colors duration-200">
       {/* Section header */}
       <div className="mb-5">
-        <h3 className="text-base font-semibold text-slate-900">
+        <h3 className="text-base font-semibold text-slate-900 dark:text-white">
           Quick Actions
         </h3>
-        <p className="text-xs text-slate-400 mt-0.5">
+        <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
           Common tasks at your fingertips
         </p>
       </div>

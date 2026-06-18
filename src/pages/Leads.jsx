@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import {
   Plus,
   LayoutGrid,
@@ -13,99 +13,7 @@ import LeadTable from '../components/leads/LeadTable';
 import SearchBar from '../components/common/SearchBar';
 import FilterBar from '../components/common/FilterBar';
 import EmptyState from '../components/common/EmptyState';
-
-// ──────────────────────────────────────────────────────────────
-// SAMPLE DATA
-// Realistic seed data for the leads pipeline.
-// Will be replaced by real context/API data in Phase 8.
-// ──────────────────────────────────────────────────────────────
-
-/**
- * Initial seed leads for demo purposes.
- * @type {Array<Object>}
- */
-const INITIAL_LEADS = [
-  {
-    id: '1',
-    name: 'Sarah Chen',
-    company: 'TechVentures Inc.',
-    email: 'sarah@techventures.com',
-    phone: '+1 (555) 234-5678',
-    status: 'New',
-    source: 'Website',
-    date: '2025-06-14',
-  },
-  {
-    id: '2',
-    name: 'Michael Park',
-    company: 'DataFlow Systems',
-    email: 'michael.park@dataflow.io',
-    phone: '+1 (555) 345-6789',
-    status: 'Contacted',
-    source: 'LinkedIn',
-    date: '2025-06-13',
-  },
-  {
-    id: '3',
-    name: 'Emily Rodriguez',
-    company: 'CloudScale AI',
-    email: 'emily@cloudscale.ai',
-    phone: '',
-    status: 'Meeting Scheduled',
-    source: 'Referral',
-    date: '2025-06-12',
-  },
-  {
-    id: '4',
-    name: 'James Wilson',
-    company: 'FinEdge Solutions',
-    email: 'jwilson@finedge.com',
-    phone: '+1 (555) 456-7890',
-    status: 'Proposal Sent',
-    source: 'Cold Call',
-    date: '2025-06-11',
-  },
-  {
-    id: '5',
-    name: 'Aisha Patel',
-    company: 'GreenTech Labs',
-    email: 'aisha@greentechlabs.com',
-    phone: '+1 (555) 567-8901',
-    status: 'Won',
-    source: 'Email Campaign',
-    date: '2025-06-10',
-  },
-  {
-    id: '6',
-    name: 'Carlos Mendez',
-    company: 'UrbanLogix',
-    email: 'carlos.m@urbanlogix.com',
-    phone: '',
-    status: 'Lost',
-    source: 'Website',
-    date: '2025-06-09',
-  },
-  {
-    id: '7',
-    name: 'Lisa Thompson',
-    company: 'Quantum Retail',
-    email: 'lisa.t@quantumretail.com',
-    phone: '+1 (555) 678-9012',
-    status: 'Contacted',
-    source: 'Referral',
-    date: '2025-06-08',
-  },
-  {
-    id: '8',
-    name: 'David Kim',
-    company: 'NovaPay',
-    email: 'dkim@novapay.com',
-    phone: '+1 (555) 789-0123',
-    status: 'New',
-    source: 'LinkedIn',
-    date: '2025-06-07',
-  },
-];
+import { useLeads } from '../context/LeadContext';
 
 // ──────────────────────────────────────────────────────────────
 // LEADS PAGE
@@ -120,8 +28,10 @@ const INITIAL_LEADS = [
  * - **Update**: Opens the LeadForm modal pre-filled with selected lead data
  * - **Delete**: Removes a lead with confirmation and toast notification
  *
+ * Consumes:
+ * - `useLeads` Context Hook for global leads data state and CRUD operations.
+ *
  * State:
- * - `leads` — The lead data array (local state, will move to context in Phase 8)
  * - `isModalOpen` — Controls the form modal visibility
  * - `selectedLead` — The lead being edited (null = create mode)
  * - `viewMode` — Toggle between 'card' and 'table' display
@@ -130,8 +40,8 @@ const INITIAL_LEADS = [
  * @returns {React.ReactElement}
  */
 const Leads = () => {
-  // ── State management ──────────────────────────────────────
-  const [leads, setLeads] = useState(INITIAL_LEADS);
+  // ── Context ───────────────────────────────────────────────
+  const { leads, addLead, updateLead, deleteLead } = useLeads();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedLead, setSelectedLead] = useState(null);
   const [viewMode, setViewMode] = useState('table');
@@ -197,13 +107,7 @@ const Leads = () => {
     (formData) => {
       if (selectedLead) {
         // ── UPDATE existing lead ──
-        setLeads((prev) =>
-          prev.map((lead) =>
-            lead.id === selectedLead.id
-              ? { ...lead, ...formData }
-              : lead
-          )
-        );
+        updateLead(selectedLead.id, formData);
         toast.success(`${formData.name} updated successfully`, {
           icon: '✏️',
           style: {
@@ -215,12 +119,7 @@ const Leads = () => {
         });
       } else {
         // ── CREATE new lead ──
-        const newLead = {
-          ...formData,
-          id: Date.now().toString(),
-          date: new Date().toISOString().split('T')[0],
-        };
-        setLeads((prev) => [newLead, ...prev]);
+        addLead(formData);
         toast.success(`${formData.name} added to pipeline`, {
           icon: '🎉',
           style: {
@@ -234,7 +133,7 @@ const Leads = () => {
 
       handleCloseModal();
     },
-    [selectedLead, handleCloseModal]
+    [selectedLead, handleCloseModal, addLead, updateLead]
   );
 
   /**
@@ -243,27 +142,30 @@ const Leads = () => {
    *
    * @param {string} id - The lead ID to delete
    */
-  const handleDelete = useCallback((id) => {
-    const lead = leads.find((l) => l.id === id);
-    if (!lead) return;
+  const handleDelete = useCallback(
+    (id) => {
+      const lead = leads.find((l) => l.id === id);
+      if (!lead) return;
 
-    // Confirm deletion
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${lead.name}"? This action cannot be undone.`
-    );
-    if (!confirmed) return;
+      // Confirm deletion
+      const confirmed = window.confirm(
+        `Are you sure you want to delete "${lead.name}"? This action cannot be undone.`
+      );
+      if (!confirmed) return;
 
-    setLeads((prev) => prev.filter((l) => l.id !== id));
-    toast.success(`${lead.name} removed from pipeline`, {
-      icon: '🗑️',
-      style: {
-        borderRadius: '10px',
-        background: '#fef2f2',
-        color: '#991b1b',
-        border: '1px solid #fecaca',
-      },
-    });
-  }, [leads]);
+      deleteLead(id);
+      toast.success(`${lead.name} removed from pipeline`, {
+        icon: '🗑️',
+        style: {
+          borderRadius: '10px',
+          background: '#fef2f2',
+          color: '#991b1b',
+          border: '1px solid #fecaca',
+        },
+      });
+    },
+    [leads, deleteLead]
+  );
 
   // ── Render ────────────────────────────────────────────────
 
@@ -272,16 +174,16 @@ const Leads = () => {
       {/* ── Page Header ──────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
             Lead Management
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
             Organize, qualify, and track conversations with your prospects.
           </p>
         </div>
         <button
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30 transition-all shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-3 md:py-2.5 min-h-[44px] md:min-h-0 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30 transition-all shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           Add Lead
@@ -289,28 +191,28 @@ const Leads = () => {
       </div>
 
       {/* ── Toolbar: Search + View Toggle ─────────────────── */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200/60 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
         <SearchBar value={searchQuery} onChange={setSearchQuery} />
 
         {/* Right side: count + view toggle */}
         <div className="flex items-center justify-between md:justify-end gap-4">
           {/* Lead count badge */}
-          <div className="flex items-center gap-1.5 text-sm text-slate-500">
+          <div className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
             <Users className="w-4 h-4" />
             <span>
-              <span className="font-semibold text-slate-700">{filteredLeads.length}</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-200">{filteredLeads.length}</span>
               {' '}lead{filteredLeads.length !== 1 ? 's' : ''}
             </span>
           </div>
 
-          {/* View mode toggle */}
-          <div className="flex items-center bg-slate-100 rounded-lg p-0.5">
+          {/* View mode toggle: Visible only on tablet (md to lg) */}
+          <div className="hidden md:flex lg:hidden items-center bg-slate-100 dark:bg-slate-700 rounded-lg p-0.5">
             <button
               onClick={() => setViewMode('table')}
               className={`p-2 rounded-md transition-all duration-150 cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white text-blue-600 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-600'
+                  ? 'bg-white dark:bg-slate-600 text-blue-600 dark:text-blue-400 shadow-sm'
+                  : 'text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
               }`}
               aria-label="Table view"
               title="Table view"
@@ -321,8 +223,8 @@ const Leads = () => {
               onClick={() => setViewMode('card')}
               className={`p-2 rounded-md transition-all duration-150 cursor-pointer ${
                 viewMode === 'card'
-                  ? 'bg-white text-blue-600 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-600'
+                  ? 'bg-white dark:bg-slate-600 text-blue-600 dark:text-blue-400 shadow-sm'
+                  : 'text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
               }`}
               aria-label="Card view"
               title="Card view"
@@ -346,24 +248,39 @@ const Leads = () => {
           totalLeadsCount={leads.length}
           onClearFilters={handleClearFilters}
         />
-      ) : viewMode === 'table' ? (
-        <LeadTable
-          leads={filteredLeads}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
-        />
       ) : (
-        /* Card grid: 1 col mobile → 2 col tablet → 3 col desktop */
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredLeads.map((lead) => (
-            <LeadCard
-              key={lead.id}
-              lead={lead}
+        <>
+          {/* Card grid view:
+              - Forced on mobile (block md:hidden or block lg:hidden)
+              - Rendered on tablet if viewMode === 'card'
+              - Hidden on desktop (lg:hidden)
+          */}
+          <div className={viewMode === 'card' ? 'block lg:hidden' : 'block md:hidden'}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {filteredLeads.map((lead) => (
+                <LeadCard
+                  key={lead.id}
+                  lead={lead}
+                  onEdit={handleOpenEdit}
+                  onDelete={handleDelete}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Table view:
+              - Hidden on mobile
+              - Rendered on tablet if viewMode === 'table'
+              - Forced on desktop (lg:block)
+          */}
+          <div className={viewMode === 'table' ? 'hidden md:block' : 'hidden lg:block'}>
+            <LeadTable
+              leads={filteredLeads}
               onEdit={handleOpenEdit}
               onDelete={handleDelete}
             />
-          ))}
-        </div>
+          </div>
+        </>
       )}
 
       {/* ── Lead Form Modal ──────────────────────────────── */}

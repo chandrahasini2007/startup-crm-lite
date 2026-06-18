@@ -54,20 +54,20 @@ const SearchBar = ({ value, onChange }) => {
 
   return (
     <div className="relative flex-1 max-w-md">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500 pointer-events-none" />
       <input
         type="text"
         value={localValue}
         onChange={handleChange}
         placeholder="Search by name, company, or email..."
-        className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors placeholder:text-slate-400"
+        className="w-full pl-9 pr-11 md:pr-9 py-3 md:py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 min-h-[44px] md:min-h-0"
         aria-label="Search leads"
       />
       {localValue && (
         <button
           type="button"
           onClick={handleClear}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+          className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer min-w-[40px] min-h-[40px] md:min-w-0 md:min-h-0 flex items-center justify-center"
           aria-label="Clear search"
         >
           <X className="w-4 h-4" />

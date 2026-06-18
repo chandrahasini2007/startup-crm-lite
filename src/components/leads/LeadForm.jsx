@@ -75,19 +75,14 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
   // Track whether the user has attempted to submit (to show errors only after first attempt)
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
 
-  /**
-   * Populate the form when initialData changes (edit mode entry).
-   * Uses a spread over EMPTY_FORM to ensure all fields have fallback values.
-   */
-  useEffect(() => {
-    if (initialData) {
-      setFormData({ ...EMPTY_FORM, ...initialData });
-    } else {
-      setFormData(EMPTY_FORM);
-    }
+  // Sync state when initialData prop changes
+  const [prevInitialData, setPrevInitialData] = useState(initialData);
+  if (initialData !== prevInitialData) {
+    setPrevInitialData(initialData);
+    setFormData(initialData ? { ...EMPTY_FORM, ...initialData } : EMPTY_FORM);
     setErrors({});
     setHasAttemptedSubmit(false);
-  }, [initialData]);
+  }
 
   /**
    * Validates the current form state.
@@ -189,7 +184,7 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
       <div>
         <label
           htmlFor={fieldId}
-          className="block text-sm font-medium text-slate-700 mb-1.5"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
         >
           {label}
           {required && <span className="text-red-500 ml-0.5">*</span>}
@@ -203,12 +198,12 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${fieldId}-error` : undefined}
-          className={`w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors duration-150 outline-none
+          className={`w-full px-3.5 py-3 md:py-2.5 min-h-[44px] md:min-h-0 rounded-lg border text-sm transition-colors duration-150 outline-none
             ${error
-              ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 bg-red-50/30'
-              : 'border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 bg-white'
+              ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 bg-red-50/30 dark:bg-red-950/20 dark:border-red-800'
+              : 'border-slate-200 dark:border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white'
             }
-            placeholder:text-slate-400`}
+            placeholder:text-slate-400 dark:placeholder:text-slate-500`}
         />
         {error && (
           <p
@@ -240,7 +235,7 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
       <div>
         <label
           htmlFor={fieldId}
-          className="block text-sm font-medium text-slate-700 mb-1.5"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
         >
           {label}
         </label>
@@ -249,7 +244,7 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
           name={name}
           value={formData[name]}
           onChange={handleChange}
-          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors duration-150 appearance-none cursor-pointer"
+          className="w-full px-3.5 py-3 md:py-2.5 min-h-[44px] md:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors duration-150 appearance-none cursor-pointer"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 0 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E")`,
             backgroundRepeat: 'no-repeat',
@@ -257,7 +252,7 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
           }}
         >
           {options.map((opt) => (
-            <option key={opt} value={opt}>
+            <option key={opt} value={opt} className="dark:bg-slate-800 dark:text-white">
               {opt}
             </option>
           ))}
@@ -266,34 +261,33 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
     );
   };
 
-  return (
-    /* Modal backdrop */
+  return (    /* Modal backdrop */
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby={`${formId}-title`}
     >
       {/* Dimmed backdrop — click to close */}
       <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-slate-900/40 dark:bg-slate-955/60 backdrop-blur-sm"
         onClick={onCancel}
         aria-hidden="true"
       />
 
       {/* Modal card */}
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200/60 overflow-hidden animate-in">
+      <div className="relative w-full h-full md:h-auto md:max-w-lg bg-white dark:bg-slate-800 rounded-none md:rounded-2xl shadow-2xl border-none md:border md:border-slate-200/60 dark:md:border-slate-700/60 overflow-hidden flex flex-col animate-in">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
           <h2
             id={`${formId}-title`}
-            className="text-lg font-semibold text-slate-900"
+            className="text-lg font-semibold text-slate-900 dark:text-white"
           >
             {isEditMode ? 'Edit Lead' : 'Add New Lead'}
           </h2>
           <button
             onClick={onCancel}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            className="p-3 md:p-1.5 rounded-lg text-slate-400 dark:text-slate-500 hover:text-slate-650 dark:hover:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center"
             aria-label="Close form"
           >
             <X className="w-5 h-5" />
@@ -301,8 +295,8 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
         </div>
 
         {/* Form body */}
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="px-6 py-5 space-y-4 max-h-[70vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col flex-1 md:block overflow-hidden">
+          <div className="px-6 py-5 space-y-4 flex-grow overflow-y-auto max-h-none md:max-h-[70vh]">
             {/* Row 1: Name + Company */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {renderField({
@@ -352,17 +346,17 @@ const LeadForm = ({ initialData = null, onSubmit, onCancel }) => {
           </div>
 
           {/* Footer actions */}
-          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/30">
+          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 dark:border-slate-700 bg-slate-50/30 dark:bg-slate-900/20 shrink-0">
             <button
               type="button"
               onClick={onCancel}
-              className="px-4 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors"
+              className="px-4 py-3 md:py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors cursor-pointer min-h-[44px] md:min-h-0 flex items-center justify-center"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30 transition-all"
+              className="px-5 py-3 md:py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30 transition-all cursor-pointer min-h-[44px] md:min-h-0 flex items-center justify-center"
             >
               {isEditMode ? 'Save Changes' : 'Create Lead'}
             </button>

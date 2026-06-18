@@ -57,44 +57,44 @@ const formatDate = (dateStr) => {
  */
 const LeadTable = ({ leads = [], onEdit, onDelete }) => {
   return (
-    <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+    <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm overflow-hidden">
       {/* Horizontal scroll wrapper for narrow viewports */}
       <div className="overflow-x-auto">
         <table className="w-full text-left min-w-[800px]">
           {/* Column headers */}
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/50">
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <tr className="border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Name
               </th>
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Company
               </th>
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Status
               </th>
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Email
               </th>
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Source
               </th>
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Date Added
               </th>
-              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-right">
+              <th className="px-6 py-3.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider text-right">
                 Actions
               </th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-50">
+          <tbody className="divide-y divide-slate-50 dark:divide-slate-700/50">
             {leads.length === 0 ? (
               /* Empty state row */
               <tr>
                 <td
                   colSpan={7}
-                  className="px-6 py-16 text-center text-sm text-slate-400"
+                  className="px-6 py-16 text-center text-sm text-slate-400 dark:text-slate-500"
                 >
                   No leads found. Add your first lead to get started.
                 </td>
@@ -112,7 +112,7 @@ const LeadTable = ({ leads = [], onEdit, onDelete }) => {
                 return (
                   <tr
                     key={lead.id}
-                    className="group hover:bg-slate-50/50 transition-colors duration-150"
+                    className="group hover:bg-slate-50/50 dark:hover:bg-slate-700/30 transition-colors duration-150"
                   >
                     {/* Name cell with avatar */}
                     <td className="px-6 py-3.5 whitespace-nowrap">
@@ -120,14 +120,14 @@ const LeadTable = ({ leads = [], onEdit, onDelete }) => {
                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-[11px] font-bold shrink-0 shadow-sm shadow-blue-500/15">
                           {initials}
                         </div>
-                        <span className="text-sm font-medium text-slate-800">
+                        <span className="text-sm font-medium text-slate-800 dark:text-white">
                           {lead.name}
                         </span>
                       </div>
                     </td>
 
                     {/* Company */}
-                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-600">
+                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
                       {lead.company}
                     </td>
 
@@ -140,19 +140,19 @@ const LeadTable = ({ leads = [], onEdit, onDelete }) => {
                     <td className="px-6 py-3.5 whitespace-nowrap">
                       <a
                         href={`mailto:${lead.email}`}
-                        className="text-sm text-slate-500 hover:text-blue-600 transition-colors"
+                        className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         {lead.email}
                       </a>
                     </td>
 
                     {/* Source */}
-                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-500">
+                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-500 dark:text-slate-400">
                       {lead.source}
                     </td>
 
                     {/* Date added */}
-                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-500">
+                    <td className="px-6 py-3.5 whitespace-nowrap text-sm text-slate-500 dark:text-slate-400">
                       {formatDate(lead.date)}
                     </td>
 
@@ -161,7 +161,7 @@ const LeadTable = ({ leads = [], onEdit, onDelete }) => {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => onEdit(lead)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150"
+                          className="p-1.5 rounded-lg text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-150 cursor-pointer"
                           aria-label={`Edit ${lead.name}`}
                           title="Edit lead"
                         >
@@ -169,7 +169,7 @@ const LeadTable = ({ leads = [], onEdit, onDelete }) => {
                         </button>
                         <button
                           onClick={() => onDelete(lead.id)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-all duration-150"
+                          className="p-1.5 rounded-lg text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-all duration-150 cursor-pointer"
                           aria-label={`Delete ${lead.name}`}
                           title="Delete lead"
                         >

@@ -1,61 +1,126 @@
+/**
+ * Analytics.jsx
+ * Main analytics dashboard page. Orchestrates all chart components
+ * and connects them to the useAnalytics hook.
+ */
 import React from 'react';
+import { RefreshCw } from 'lucide-react';
 
-// The Analytics component manages the '/analytics' route.
-// It will present visual charts, graphs, and performance breakdowns.
+import useAnalytics from '../hooks/useAnalytics';
+
+import AnalyticsFilters from '../components/analytics/AnalyticsFilters';
+import StatsCards from '../components/analytics/StatsCards';
+import PieChartCard from '../components/analytics/PieChartCard';
+import FunnelChartCard from '../components/analytics/FunnelChartCard';
+import BarChartCard from '../components/analytics/BarChartCard';
+import LineChartCard from '../components/analytics/LineChartCard';
+import RevenueChartCard from '../components/analytics/RevenueChartCard';
+import LeadSourceChart from '../components/analytics/LeadSourceChart';
+import SalesVelocityCard from '../components/analytics/SalesVelocityCard';
+import ForecastCard from '../components/analytics/ForecastCard';
+import ActivityHeatmap from '../components/analytics/ActivityHeatmap';
+import TopPerformersCard from '../components/analytics/TopPerformersCard';
+import EmptyAnalyticsState from '../components/analytics/EmptyAnalyticsState';
+import LoadingSkeleton from '../components/analytics/LoadingSkeleton';
+
 const Analytics = () => {
+  const {
+    leads,
+    filteredLeads,
+    dateFilter,
+    setDateFilter,
+    customRange,
+    setCustomRange,
+    isLoading,
+    kpis,
+    statusDistribution,
+    monthlyLeads,
+    conversionByMonth,
+    revenueByMonth,
+    leadSourceStats,
+    funnelData,
+    salesVelocity,
+    forecast,
+    topPerformers,
+    heatmapData,
+  } = useAnalytics();
+
+  // Show loading skeleton
+  if (isLoading) return <LoadingSkeleton />;
+
+  // Show empty state if no leads at all
+  if (!leads || leads.length === 0) return <EmptyAnalyticsState />;
+
   return (
-    <div className="space-y-6">
-      {/* Page header displaying analytics context */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+    <div className="space-y-6 pb-10">
+
+      {/* ── Section 1: Header ─────────────────────────────── */}
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Performance Analytics</h1>
-          <p className="text-slate-500 mt-1">Deep-dive into sales metrics, user behaviors, and revenue growth.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Analytics Dashboard
+          </h1>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+            Track sales performance, pipeline health, and growth trends.
+          </p>
+          {/* Live lead count badge */}
+          <div className="flex items-center gap-2 mt-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2.5 py-1 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+              {filteredLeads.length} leads in view
+            </span>
+          </div>
         </div>
-        <div className="flex space-x-2">
-          {/* Timeframe selection dropdown */}
-          <select className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
-            <option>Last 7 Days</option>
-            <option>Last 30 Days</option>
-            <option>Last 90 Days</option>
-          </select>
-          <button className="px-4 py-2 bg-slate-950 text-white font-medium rounded-lg shadow-sm transition-colors text-sm hover:bg-slate-900">
-            Export Report
+
+        {/* Controls */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <AnalyticsFilters
+            dateFilter={dateFilter}
+            onFilterChange={setDateFilter}
+            customRange={customRange}
+            onCustomRangeChange={setCustomRange}
+          />
+          <button
+            onClick={() => window.location.reload()}
+            title="Refresh"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-700 transition-all shadow-sm"
+          >
+            <RefreshCw className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* Grid for graphs and trends */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Analytics Card 1: Revenue Trend */}
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm min-h-[300px] flex flex-col justify-between">
-          <div>
-            <h3 className="font-semibold text-slate-800 text-sm">Monthly Recurring Revenue (MRR)</h3>
-            <p className="text-xs text-slate-400 mt-0.5">Updated hourly</p>
-          </div>
-          <div className="flex-1 flex items-center justify-center border-2 border-dashed border-slate-100 rounded-lg my-4">
-            <span className="text-slate-400 text-xs">MRR Trend Line Chart will render here</span>
-          </div>
-          <div className="flex justify-between items-center text-xs text-slate-500">
-            <span>Current Month Total: <strong className="text-slate-950">$24,850</strong></span>
-            <span className="text-green-600 font-semibold">+18.2% MoM</span>
-          </div>
-        </div>
+      {/* ── Section 2: KPI Cards ───────────────────────────── */}
+      <StatsCards kpis={kpis} />
 
-        {/* Analytics Card 2: Lead Acquisition Source */}
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm min-h-[300px] flex flex-col justify-between">
-          <div>
-            <h3 className="font-semibold text-slate-800 text-sm">Leads by Channel</h3>
-            <p className="text-xs text-slate-400 mt-0.5">Top acquisition sources</p>
-          </div>
-          <div className="flex-1 flex items-center justify-center border-2 border-dashed border-slate-100 rounded-lg my-4">
-            <span className="text-slate-400 text-xs">Channel Pie Chart will render here</span>
-          </div>
-          <div className="flex justify-between items-center text-xs text-slate-500">
-            <span>Top Source: <strong className="text-slate-950">Organic Search (45%)</strong></span>
-            <span className="text-slate-400">Total: 1,248 leads</span>
-          </div>
-        </div>
+      {/* ── Section 3: Pie + Funnel ────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <PieChartCard data={statusDistribution} total={filteredLeads.length} />
+        <FunnelChartCard data={funnelData} />
       </div>
+
+      {/* ── Section 4: Bar + Line ──────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <BarChartCard data={monthlyLeads} />
+        <LineChartCard data={conversionByMonth} />
+      </div>
+
+      {/* ── Section 5: Revenue + Lead Sources ─────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <RevenueChartCard data={revenueByMonth} />
+        <LeadSourceChart data={leadSourceStats} />
+      </div>
+
+      {/* ── Section 6: Heatmap (full width) ───────────────── */}
+      <ActivityHeatmap data={heatmapData} />
+
+      {/* ── Section 7: Top Performers + Forecast + Velocity ─ */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <TopPerformersCard data={topPerformers} />
+        <ForecastCard data={forecast} />
+        <SalesVelocityCard data={salesVelocity} />
+      </div>
+
     </div>
   );
 };

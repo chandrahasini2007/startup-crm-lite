@@ -1,4 +1,3 @@
-import React from 'react';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 
 /**
@@ -23,24 +22,24 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
   // Each key produces bg + text combos for the icon container and the change badge.
   const colorMap = {
     primary: {
-      iconBg: 'bg-blue-50',
-      iconText: 'text-blue-600',
-      ring: 'ring-blue-500/10',
+      iconBg: 'bg-blue-50 dark:bg-blue-950/30',
+      iconText: 'text-blue-600 dark:text-blue-450',
+      ring: 'ring-blue-500/10 dark:ring-blue-500/20',
     },
     success: {
-      iconBg: 'bg-emerald-50',
-      iconText: 'text-emerald-600',
-      ring: 'ring-emerald-500/10',
+      iconBg: 'bg-emerald-50 dark:bg-emerald-950/30',
+      iconText: 'text-emerald-600 dark:text-emerald-450',
+      ring: 'ring-emerald-500/10 dark:ring-emerald-500/20',
     },
     warning: {
-      iconBg: 'bg-amber-50',
-      iconText: 'text-amber-600',
-      ring: 'ring-amber-500/10',
+      iconBg: 'bg-amber-50 dark:bg-amber-950/30',
+      iconText: 'text-amber-600 dark:text-amber-450',
+      ring: 'ring-amber-500/10 dark:ring-amber-500/20',
     },
     danger: {
-      iconBg: 'bg-red-50',
-      iconText: 'text-red-600',
-      ring: 'ring-red-500/10',
+      iconBg: 'bg-red-50 dark:bg-red-950/30',
+      iconText: 'text-red-600 dark:text-red-450',
+      ring: 'ring-red-500/10 dark:ring-red-500/20',
     },
   };
 
@@ -51,25 +50,15 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
   const isNegative = change < 0;
   const isNeutral = change === 0;
 
-  /**
-   * Returns the appropriate trend icon component based on change direction.
-   * @returns {React.ReactElement}
-   */
-  const TrendIcon = () => {
-    if (isPositive) return <TrendingUp className="w-3.5 h-3.5" />;
-    if (isNegative) return <TrendingDown className="w-3.5 h-3.5" />;
-    return <Minus className="w-3.5 h-3.5" />;
-  };
-
   // Trend badge color classes
   const trendClasses = isPositive
-    ? 'bg-emerald-50 text-emerald-700'
+    ? 'bg-emerald-50 dark:bg-emerald-950/25 text-emerald-700 dark:text-emerald-400'
     : isNegative
-      ? 'bg-red-50 text-red-700'
-      : 'bg-slate-100 text-slate-600';
+      ? 'bg-red-50 dark:bg-red-950/25 text-red-700 dark:text-red-400'
+      : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400';
 
   return (
-    <div className="group bg-white rounded-xl border border-slate-200/60 shadow-sm hover:shadow-md transition-all duration-300 p-6 relative overflow-hidden">
+    <div className="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm hover:shadow-md transition-all duration-300 p-6 relative overflow-hidden">
       {/* Subtle gradient accent bar at top */}
       <div
         className={`absolute top-0 left-0 right-0 h-0.5 ${colors.iconBg} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
@@ -83,7 +72,7 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
 
       {/* Header row: title + icon */}
       <div className="flex items-center justify-between mb-4">
-        <span className="text-sm font-medium text-slate-500 tracking-wide">
+        <span className="text-sm font-medium text-slate-500 dark:text-slate-450 tracking-wide">
           {title}
         </span>
         <div
@@ -95,7 +84,7 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
 
       {/* Value row */}
       <div className="flex items-end justify-between">
-        <span className="text-3xl font-bold text-slate-900 tracking-tight leading-none">
+        <span className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-none">
           {value}
         </span>
 
@@ -103,13 +92,15 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
         <div
           className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold ${trendClasses}`}
         >
-          <TrendIcon />
+          {isPositive && <TrendingUp className="w-3.5 h-3.5" />}
+          {isNegative && <TrendingDown className="w-3.5 h-3.5" />}
+          {isNeutral && <Minus className="w-3.5 h-3.5" />}
           <span>{isNeutral ? '0%' : `${isPositive ? '+' : ''}${change}%`}</span>
         </div>
       </div>
 
       {/* Footer note */}
-      <p className="text-xs text-slate-400 mt-3">vs last month</p>
+      <p className="text-xs text-slate-400 dark:text-slate-500 mt-3">vs last month</p>
     </div>
   );
 };

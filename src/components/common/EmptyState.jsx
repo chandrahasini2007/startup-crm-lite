@@ -13,8 +13,8 @@ const EmptyState = ({ totalLeadsCount, onClearFilters }) => {
   const hasLeadsButFiltered = totalLeadsCount > 0;
 
   return (
-    <div className="flex flex-col items-center justify-center py-16 px-4 bg-white rounded-xl border border-slate-200/60 shadow-sm transition-all duration-300">
-      <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-4 text-slate-400">
+    <div className="flex flex-col items-center justify-center py-16 px-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm transition-all duration-300">
+      <div className="w-16 h-16 rounded-full bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center mb-4 text-slate-400 dark:text-slate-500">
         {hasLeadsButFiltered ? (
           <SearchX className="w-8 h-8" />
         ) : (
@@ -22,11 +22,11 @@ const EmptyState = ({ totalLeadsCount, onClearFilters }) => {
         )}
       </div>
       
-      <h3 className="text-lg font-semibold text-slate-800 mb-1">
+      <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">
         {hasLeadsButFiltered ? 'No leads found' : 'No leads yet'}
       </h3>
       
-      <p className="text-sm text-slate-500 text-center max-w-sm mb-6">
+      <p className="text-sm text-slate-500 dark:text-slate-400 text-center max-w-sm mb-6">
         {hasLeadsButFiltered
           ? 'No leads match your current search and status filter. Try clearing them to see all leads.'
           : 'Your lead pipeline is empty. Add your first lead to get started.'}

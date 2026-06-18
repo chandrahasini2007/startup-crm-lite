@@ -48,7 +48,7 @@ const LeadCard = ({ lead, onEdit, onDelete }) => {
   };
 
   return (
-    <div className="group bg-white rounded-xl border border-slate-200/60 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
+    <div className="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
       {/* Card header: avatar, name, status */}
       <div className="p-5 pb-4">
         <div className="flex items-start justify-between gap-3">
@@ -58,10 +58,10 @@ const LeadCard = ({ lead, onEdit, onDelete }) => {
               {getInitials()}
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm font-semibold text-slate-900 truncate">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                 {lead.name}
               </h3>
-              <div className="flex items-center gap-1.5 mt-0.5 text-slate-500">
+              <div className="flex items-center gap-1.5 mt-0.5 text-slate-500 dark:text-slate-400">
                 <Building2 className="w-3 h-3 shrink-0" />
                 <span className="text-xs truncate">{lead.company}</span>
               </div>
@@ -76,11 +76,11 @@ const LeadCard = ({ lead, onEdit, onDelete }) => {
       {/* Contact details */}
       <div className="px-5 pb-4 space-y-2">
         {/* Email row */}
-        <div className="flex items-center gap-2 text-slate-600">
-          <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+        <div className="flex items-center gap-2 text-slate-600 dark:text-slate-350">
+          <Mail className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
           <a
             href={`mailto:${lead.email}`}
-            className="text-xs hover:text-blue-600 transition-colors truncate"
+            className="text-xs hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate"
             title={lead.email}
           >
             {lead.email}
@@ -89,11 +89,11 @@ const LeadCard = ({ lead, onEdit, onDelete }) => {
 
         {/* Phone row (only if phone exists) */}
         {lead.phone && (
-          <div className="flex items-center gap-2 text-slate-600">
-            <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <div className="flex items-center gap-2 text-slate-600 dark:text-slate-350">
+            <Phone className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
             <a
               href={`tel:${lead.phone}`}
-              className="text-xs hover:text-blue-600 transition-colors"
+              className="text-xs hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
               {lead.phone}
             </a>
@@ -102,11 +102,11 @@ const LeadCard = ({ lead, onEdit, onDelete }) => {
       </div>
 
       {/* Action footer */}
-      <div className="flex items-center justify-end gap-1 px-4 py-3 border-t border-slate-100 bg-slate-50/30">
+      <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-slate-100 dark:border-slate-700/50 bg-slate-50/30 dark:bg-slate-900/10">
         {/* Edit button */}
         <button
           onClick={() => onEdit(lead)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all duration-150"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 md:py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-700 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-all duration-150 cursor-pointer min-h-[44px] md:min-h-0"
           aria-label={`Edit ${lead.name}`}
         >
           <Pencil className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ const LeadCard = ({ lead, onEdit, onDelete }) => {
         {/* Delete button */}
         <button
           onClick={() => onDelete(lead.id)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-all duration-150"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 md:py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 hover:text-red-700 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-800 transition-all duration-150 cursor-pointer min-h-[44px] md:min-h-0"
           aria-label={`Delete ${lead.name}`}
         >
           <Trash2 className="w-3.5 h-3.5" />
