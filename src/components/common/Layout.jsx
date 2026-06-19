@@ -18,7 +18,11 @@ const Layout = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col md:flex-row text-slate-800 dark:text-slate-100 transition-colors duration-200">
+    <>
+      {/* Outer bg wrapper — fills the full viewport with the page background color on XL screens */}
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+        {/* Inner shell — capped at 1440px and centered on screens wider than 1440px (2xl) */}
+        <div className="min-h-screen flex flex-col md:flex-row text-slate-800 dark:text-slate-100 w-full 2xl:max-w-[1440px] 2xl:mx-auto 2xl:shadow-[0_0_60px_rgba(0,0,0,0.06)] dark:2xl:shadow-[0_0_60px_rgba(0,0,0,0.4)]">
       
       {/* 1. DESKTOP/TABLET LEFT SIDEBAR: Hidden on mobile, persistent on medium screens and up */}
       <aside className="hidden md:flex flex-col md:w-60 lg:w-72 bg-white dark:bg-slate-800 border-r border-slate-200/80 dark:border-slate-700/80 p-5 shrink-0 transition-all duration-200">
@@ -174,13 +178,14 @@ const Layout = () => {
       </nav>
 
       {/* 5. MAIN PAGE DISPLAY CONTENT */}
-      <main className="flex-1 p-4 sm:p-6 md:p-10 overflow-y-auto max-w-7xl mx-auto w-full pb-24 md:pb-10">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 lg:p-10 overflow-y-auto w-full pb-24 md:pb-10">
         {/* React Router DOM `<Outlet />` renders child routes dynamically based on matching paths */}
         <Outlet />
       </main>
-    </div>
+        </div>{/* end: inner 1440px shell */}
+      </div>{/* end: outer bg wrapper */}
+    </>
   );
 };
 
 export default Layout;
-

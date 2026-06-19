@@ -4,6 +4,7 @@ import {
   LayoutGrid,
   List,
   Users,
+  Download,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -13,6 +14,7 @@ import LeadTable from '../components/leads/LeadTable';
 import SearchBar from '../components/common/SearchBar';
 import FilterBar from '../components/common/FilterBar';
 import EmptyState from '../components/common/EmptyState';
+import ExportModal from '../components/common/ExportModal';
 import { useLeads } from '../context/LeadContext';
 
 // ──────────────────────────────────────────────────────────────
@@ -43,6 +45,7 @@ const Leads = () => {
   // ── Context ───────────────────────────────────────────────
   const { leads, addLead, updateLead, deleteLead } = useLeads();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [selectedLead, setSelectedLead] = useState(null);
   const [viewMode, setViewMode] = useState('table');
   const [searchQuery, setSearchQuery] = useState('');
@@ -181,13 +184,22 @@ const Leads = () => {
             Organize, qualify, and track conversations with your prospects.
           </p>
         </div>
-        <button
-          onClick={handleOpenCreate}
-          className="inline-flex items-center justify-center gap-2 px-4 py-3 md:py-2.5 min-h-[44px] md:min-h-0 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30 transition-all shrink-0 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          Add Lead
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={() => setIsExportModalOpen(true)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 md:py-2.5 min-h-[44px] md:min-h-0 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm transition-all shrink-0 cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            Export Data
+          </button>
+          <button
+            onClick={handleOpenCreate}
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 md:py-2.5 min-h-[44px] md:min-h-0 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30 transition-all shrink-0 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            Add Lead
+          </button>
+        </div>
       </div>
 
       {/* ── Toolbar: Search + View Toggle ─────────────────── */}
@@ -289,6 +301,14 @@ const Leads = () => {
           initialData={selectedLead}
           onSubmit={handleSubmit}
           onCancel={handleCloseModal}
+        />
+      )}
+
+      {/* ── Export Modal ─────────────────────────────────── */}
+      {isExportModalOpen && (
+        <ExportModal
+          leads={leads}
+          onClose={() => setIsExportModalOpen(false)}
         />
       )}
     </div>

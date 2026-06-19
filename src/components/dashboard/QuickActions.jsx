@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus, ListFilter, Download } from 'lucide-react';
+import { useLeads } from '../../context/LeadContext';
+import ExportModal from '../common/ExportModal';
 
 /**
  * @typedef {Object} QuickAction
@@ -17,7 +19,7 @@ import { UserPlus, ListFilter, Download } from 'lucide-react';
  * Actions:
  * - **Add New Lead**: Navigates to the leads page (future: open modal)
  * - **View All Leads**: Navigates to /leads
- * - **Export Data**: Placeholder for CSV/JSON export functionality
+ * - **Export Data**: Opens CSV export dialog
  *
  * Uses React Router `useNavigate` for client-side navigation.
  *
@@ -25,6 +27,8 @@ import { UserPlus, ListFilter, Download } from 'lucide-react';
  */
 const QuickActions = () => {
   const navigate = useNavigate();
+  const { leads } = useLeads();
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   /** @type {QuickAction[]} */
   const actions = [
@@ -47,10 +51,7 @@ const QuickActions = () => {
       description: 'Download as CSV',
       icon: Download,
       variant: 'outline',
-      onClick: () => {
-        // TODO: Phase 8 – Wire up actual CSV export via data context
-        alert('Export functionality will be available in Phase 8.');
-      },
+      onClick: () => setIsExportModalOpen(true),
     },
   ];
 
@@ -109,6 +110,14 @@ const QuickActions = () => {
           );
         })}
       </div>
+
+      {/* Export modal */}
+      {isExportModalOpen && (
+        <ExportModal
+          leads={leads}
+          onClose={() => setIsExportModalOpen(false)}
+        />
+      )}
     </div>
   );
 };

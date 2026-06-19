@@ -3,8 +3,8 @@
  * Main analytics dashboard page. Orchestrates all chart components
  * and connects them to the useAnalytics hook.
  */
-import React from 'react';
-import { RefreshCw } from 'lucide-react';
+import React, { useState } from 'react';
+import { RefreshCw, Download } from 'lucide-react';
 
 import useAnalytics from '../hooks/useAnalytics';
 
@@ -22,6 +22,7 @@ import ActivityHeatmap from '../components/analytics/ActivityHeatmap';
 import TopPerformersCard from '../components/analytics/TopPerformersCard';
 import EmptyAnalyticsState from '../components/analytics/EmptyAnalyticsState';
 import LoadingSkeleton from '../components/analytics/LoadingSkeleton';
+import ExportModal from '../components/common/ExportModal';
 
 const Analytics = () => {
   const {
@@ -44,6 +45,8 @@ const Analytics = () => {
     topPerformers,
     heatmapData,
   } = useAnalytics();
+
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   // Show loading skeleton
   if (isLoading) return <LoadingSkeleton />;
@@ -80,6 +83,13 @@ const Analytics = () => {
             customRange={customRange}
             onCustomRangeChange={setCustomRange}
           />
+          <button
+            onClick={() => setIsExportModalOpen(true)}
+            title="Export Data"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-700 transition-all shadow-sm"
+          >
+            <Download className="w-4 h-4" />
+          </button>
           <button
             onClick={() => window.location.reload()}
             title="Refresh"
@@ -120,6 +130,14 @@ const Analytics = () => {
         <ForecastCard data={forecast} />
         <SalesVelocityCard data={salesVelocity} />
       </div>
+
+      {/* ── Export Modal ─────────────────────────────────── */}
+      {isExportModalOpen && (
+        <ExportModal
+          leads={leads}
+          onClose={() => setIsExportModalOpen(false)}
+        />
+      )}
 
     </div>
   );
