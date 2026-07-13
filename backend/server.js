@@ -49,13 +49,16 @@ const MODE = process.env.NODE_ENV || 'development';
 app.use(morgan(MODE === 'production' ? 'combined' : 'dev'));
 
 // ── 3. CORS CONFIGURATION ────────────────────────────────────────────────────
-// In development: allow ALL localhost ports (Vite may pick any port 5173-5200)
-// In production: only allow the configured FRONTEND_URL and known deployment domains
+// Allow:
+//  - Any localhost port (local dev with Vite)
+//  - Any *.vercel.app subdomain (Vercel preview & production deployments)
+//  - The explicit FRONTEND_URL env var (custom domains / other platforms)
 
-const allowedProductionOrigins = [
-  process.env.FRONTEND_URL?.trim(),  // trim() removes any accidental trailing spaces from .env
-  'https://your-app.vercel.app',
-].filter(Boolean);
+const allowedOriginPatterns = [
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,   // any localhost port
+  /^https:\/\/[a-z0-9-]+-hasini31\.vercel\.app$/,  // Vercel deployments for this team
+  /^https:\/\/startup-crm-lite.*\.vercel\.app$/,   // all startup-crm-lite Vercel URLs
+];
 
 app.use(
   cors({
@@ -63,13 +66,14 @@ app.use(
       // Allow requests with no origin (curl, Postman, mobile apps, SSR)
       if (!origin) return callback(null, true);
 
-      // In development: allow any localhost origin regardless of port
-      if (MODE !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      // Check against explicit FRONTEND_URL env var
+      const frontendUrl = process.env.FRONTEND_URL?.trim();
+      if (frontendUrl && origin === frontendUrl) {
         return callback(null, true);
       }
 
-      // In production: only allow explicitly whitelisted origins
-      if (allowedProductionOrigins.includes(origin)) {
+      // Check against allowed patterns
+      if (allowedOriginPatterns.some((pattern) => pattern.test(origin))) {
         return callback(null, true);
       }
 
