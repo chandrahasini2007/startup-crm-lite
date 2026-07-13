@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import AppRoutes from './routes';
 import { Toaster } from 'react-hot-toast';
+import { AuthProvider } from './context/AuthContext';
 
 // The LoadingFallback component is rendered while the lazy-loaded page chunks are fetched.
 // Using a clean, center-positioned spinner keeps user interaction expectations high.
@@ -20,12 +21,14 @@ const LoadingFallback = () => (
 // and wrap routing with `Suspense` to support our dynamic code-split lazy routes.
 function App() {
   return (
-    <BrowserRouter>
-      <Toaster position="top-right" />
-      <Suspense fallback={<LoadingFallback />}>
-        <AppRoutes />
-      </Suspense>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Toaster position="top-right" />
+        <Suspense fallback={<LoadingFallback />}>
+          <AppRoutes />
+        </Suspense>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

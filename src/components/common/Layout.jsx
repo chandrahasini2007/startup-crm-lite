@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, Users, BarChart3, Menu, X } from 'lucide-react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, Users, BarChart3, Menu, X, LogOut } from 'lucide-react';
 import DarkModeToggle from './DarkModeToggle';
+import { useAuth } from '../../context/AuthContext';
+import toast from 'react-hot-toast';
 
 // The Layout component wraps the dashboard screens.
 // It defines a persistent Sidebar on desktop, a responsive header on mobile,
@@ -9,6 +11,19 @@ import DarkModeToggle from './DarkModeToggle';
 const Layout = () => {
   // Mobile drawer navigation toggle state
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  // Derive initials from user name for the avatar
+  const initials = user?.name
+    ? user.name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2)
+    : '?';
+
+  const handleLogout = () => {
+    logout();
+    toast.success('Signed out successfully');
+    navigate('/login', { replace: true });
+  };
 
   // Navigation items structure for the sidebar and mobile menus
   const navItems = [
@@ -69,16 +84,25 @@ const Layout = () => {
           <DarkModeToggle />
         </div>
 
-        {/* Sidebar Footer info */}
+        {/* Sidebar Footer — real user info + logout */}
         <div className="border-t border-slate-100 dark:border-slate-700/50 pt-4 px-2">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-medium text-xs shrink-0">
-              AD
+            <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold text-xs shrink-0 shadow-sm shadow-blue-500/30">
+              {initials}
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-slate-900 dark:text-white leading-none truncate">Admin Demo</p>
-              <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 truncate">admin@startup.crm</p>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-slate-900 dark:text-white leading-none truncate">{user?.name || 'User'}</p>
+              <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 truncate">{user?.email || ''}</p>
             </div>
+            {/* Logout button */}
+            <button
+              onClick={handleLogout}
+              title="Sign out"
+              aria-label="Sign out"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-150 cursor-pointer shrink-0"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </aside>
