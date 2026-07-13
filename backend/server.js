@@ -24,7 +24,7 @@ dotenv.config();
  * Exits with process.exit(1) if any required vars are missing to prevent deploying misconfigured apps.
  */
 const checkRequiredEnvVars = () => {
-  const REQUIRED_VARS = ['MONGODB_URI', 'JWT_SECRET', 'PORT'];
+  const REQUIRED_VARS = ['MONGODB_URI', 'JWT_SECRET'];
   const missingVars = REQUIRED_VARS.filter((key) => !process.env[key]);
 
   if (missingVars.length > 0) {
