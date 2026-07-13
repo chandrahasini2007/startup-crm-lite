@@ -43,6 +43,10 @@ connectDB();
 
 const app = express();
 
+// Enable trust proxy so Express knows it is behind a reverse proxy (like Render, Heroku)
+// and reads the correct client IP address from the 'X-Forwarded-For' header.
+app.set('trust proxy', 1);
+
 // ── 2. REQUEST LOGGING BY ENVIRONMENT ────────────────────────────────────────
 const MODE = process.env.NODE_ENV || 'development';
 // In production, 'combined' formats contain full apache/nginx details. In development, 'dev' format is concise/colored.
@@ -88,22 +92,28 @@ app.use(
 app.use(helmet());
 
 // ── 4. RATE LIMITING ─────────────────────────────────────────────────────────
-// General rate limiter: max 100 requests per 15 minutes per IP
+// General rate limiter: 500 requests per 15 minutes per real client IP.
+// skipFailedRequests means only successful responses count against the limit.
 const generalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100,
+  windowMs: 15 * 60 * 1000,
+  max: 500,
+  skipFailedRequests: true,
+  skip: () => process.env.NODE_ENV !== 'production',
   message: {
     success: false,
     message: 'Too many requests, please try again later.'
   },
-  standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
-  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+  standardHeaders: true,
+  legacyHeaders: false,
 });
 
-// Stricter auth rate limiter: max 10 requests per 15 minutes per IP to prevent brute force
+// Auth rate limiter: 100 attempts per 15 minutes per real client IP.
+// skipFailedRequests: false — we do want failed login attempts to count.
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10,
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  skipFailedRequests: false,
+  skip: () => process.env.NODE_ENV !== 'production',
   message: {
     success: false,
     message: 'Too many auth attempts. Please try again in 15 minutes.'
