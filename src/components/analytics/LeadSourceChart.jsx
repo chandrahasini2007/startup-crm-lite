@@ -63,7 +63,7 @@ const LeadSourceChart = ({ data }) => {
               {data.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
-                  fill={entry.count === maxVal ? '#2563EB' : SOURCE_COLORS[index % SOURCE_COLORS.length]}
+                  fill={entry.count === maxVal ? '#C94F7C' : SOURCE_COLORS[index % SOURCE_COLORS.length]}
                   fillOpacity={entry.count === maxVal ? 1 : 0.7}
                 />
               ))}

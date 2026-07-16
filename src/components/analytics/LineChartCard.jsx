@@ -27,8 +27,8 @@ const CustomDot = (props) => {
   if (!cx || !cy) return null;
   return (
     <g>
-      <circle cx={cx} cy={cy} r={5} fill="#22C55E" stroke="#fff" strokeWidth={2} />
-      <circle cx={cx} cy={cy} r={9} fill="#22C55E" fillOpacity={0.15} />
+      <circle cx={cx} cy={cy} r={5} fill="#C94F7C" stroke="#fff" strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={9} fill="#C94F7C" fillOpacity={0.15} />
     </g>
   );
 };
@@ -64,15 +64,15 @@ const LineChartCard = ({ data }) => {
             <CartesianGrid strokeDasharray="3 3" stroke={isDarkMode ? '#334155' : '#F1F5F9'} vertical={false} />
             <XAxis dataKey="month" tick={{ fontSize: 11, fill: isDarkMode ? '#64748B' : '#94A3B8', fontWeight: 500 }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 11, fill: isDarkMode ? '#64748B' : '#94A3B8' }} axisLine={false} tickLine={false} domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
-            <ReferenceLine y={avg} stroke="#22C55E" strokeDasharray="4 4" strokeOpacity={0.5} />
+            <ReferenceLine y={avg} stroke="#C94F7C" strokeDasharray="4 4" strokeOpacity={0.5} />
             <Tooltip content={<CustomTooltip />} />
             <Line
               type="monotone"
               dataKey="rate"
-              stroke="#22C55E"
+              stroke="#C94F7C"
               strokeWidth={2.5}
               dot={<CustomDot />}
-              activeDot={{ r: 6, fill: '#16A34A', stroke: '#fff', strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: '#A83860', stroke: '#fff', strokeWidth: 2 }}
               animationDuration={900}
             />
           </LineChart>

@@ -17,11 +17,11 @@ const PrivateRoute = () => {
   // ── Loading state: token found in localStorage, waiting for /auth/me ──────
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           {/* Dual-ring spinner */}
           <div className="relative w-14 h-14">
-            <div className="absolute inset-0 rounded-full border-4 border-blue-500/20" />
+            <div className="absolute inset-0 rounded-full border-4 border-blue-600/20" />
             <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-blue-500 animate-spin" />
           </div>
           <p className="text-slate-400 text-sm font-medium tracking-wide animate-pulse">

@@ -23,7 +23,7 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
   const colorMap = {
     primary: {
       iconBg: 'bg-blue-50 dark:bg-blue-950/30',
-      iconText: 'text-blue-600 dark:text-blue-450',
+      iconText: 'text-blue-600 dark:text-blue-400',
       ring: 'ring-blue-500/10 dark:ring-blue-500/20',
     },
     success: {
@@ -63,7 +63,7 @@ const StatsCard = ({ title, value, icon: Icon, change, color = 'primary' }) => {
       <div
         className={`absolute top-0 left-0 right-0 h-0.5 ${colors.iconBg} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
         style={{
-          background: color === 'primary' ? '#2563EB'
+          background: color === 'primary' ? '#C94F7C'
             : color === 'success' ? '#22C55E'
             : color === 'warning' ? '#F59E0B'
             : '#EF4444',

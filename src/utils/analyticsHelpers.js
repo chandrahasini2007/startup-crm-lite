@@ -251,7 +251,7 @@ export const getLeadSourceStats = (leads) => {
 
 const FUNNEL_STAGES = ['New', 'Contacted', 'Meeting Scheduled', 'Proposal Sent', 'Won'];
 const FUNNEL_SHORT = ['New', 'Contacted', 'Meeting', 'Proposal', 'Won'];
-const FUNNEL_COLORS = ['#94A3B8', '#2563EB', '#F59E0B', '#7C3AED', '#22C55E'];
+const FUNNEL_COLORS = ['#B793A2', '#E281A6', '#F59E0B', '#6C63FF', '#22C55E'];
 
 /**
  * Generates funnel data showing pipeline stages with counts and conversion rates.

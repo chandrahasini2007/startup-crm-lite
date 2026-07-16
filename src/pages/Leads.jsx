@@ -115,9 +115,9 @@ const Leads = () => {
           icon: '✏️',
           style: {
             borderRadius: '10px',
-            background: '#f0fdf4',
-            color: '#166534',
-            border: '1px solid #bbf7d0',
+            background: '#FDEEF2',
+            color: '#A83860',
+            border: '1px solid #F2D8E2',
           },
         });
       } else {
@@ -127,9 +127,9 @@ const Leads = () => {
           icon: '🎉',
           style: {
             borderRadius: '10px',
-            background: '#f0fdf4',
-            color: '#166534',
-            border: '1px solid #bbf7d0',
+            background: '#FDEEF2',
+            color: '#A83860',
+            border: '1px solid #F2D8E2',
           },
         });
       }
@@ -161,9 +161,9 @@ const Leads = () => {
         icon: '🗑️',
         style: {
           borderRadius: '10px',
-          background: '#fef2f2',
-          color: '#991b1b',
-          border: '1px solid #fecaca',
+          background: '#FDEEF2',
+          color: '#A83860',
+          border: '1px solid #F2D8E2',
         },
       });
     },

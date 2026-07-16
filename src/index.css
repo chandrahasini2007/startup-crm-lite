@@ -6,17 +6,206 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  /* Brand Specifics */
+  --color-brand-primary: #C94F7C;
+  --color-brand-secondary: #E281A6;
+  --color-brand-accent: #6C63FF;
+  --color-brand-background: #FFF8FA;
+  --color-brand-surface: #FDEEF2;
+  --color-brand-text: #2E1B23;
+  --color-brand-border: #F2D8E2;
+
+  /* Slate Scale */
+  --color-brand-slate-50: #FFF8FA;
+  --color-brand-slate-100: #FDEEF2;
+  --color-brand-slate-200: #F2D8E2;
+  --color-brand-slate-300: #E5C2D0;
+  --color-brand-slate-400: #B793A2;
+  --color-brand-slate-500: #8C6A7A;
+  --color-brand-slate-600: #6B4E5B;
+  --color-brand-slate-700: #573E49;
+  --color-brand-slate-800: #402733;
+  --color-brand-slate-900: #2E1B23;
+  --color-brand-slate-950: #23121A;
+
+  /* Blue Scale */
+  --color-brand-blue-50: #FFF1F5;
+  --color-brand-blue-100: #FFE3EC;
+  --color-brand-blue-200: #FFD0E0;
+  --color-brand-blue-300: #FFA5C3;
+  --color-brand-blue-400: #FF8FB3;
+  --color-brand-blue-500: #E281A6;
+  --color-brand-blue-600: #C94F7C;
+  --color-brand-blue-700: #A83860;
+  --color-brand-blue-800: #882246;
+  --color-brand-blue-900: #5E0F2B;
+  --color-brand-blue-950: #2E1B23;
+
+  /* Indigo & Violet (Accent) */
+  --color-brand-indigo-50: #F3F0FF;
+  --color-brand-indigo-100: #E8E4FF;
+  --color-brand-indigo-500: #857DFF;
+  --color-brand-indigo-600: #6C63FF;
+  --color-brand-indigo-700: #564EE5;
+  --color-brand-indigo-950: #1B1838;
+
+  --color-brand-violet-50: #F3F0FF;
+  --color-brand-violet-100: #E8E4FF;
+  --color-brand-violet-500: #857DFF;
+  --color-brand-violet-600: #6C63FF;
+  --color-brand-violet-700: #564EE5;
+
+  /* Sky Scale (Contacted leads status) */
+  --color-brand-sky-50: #FFF1F5;
+  --color-brand-sky-100: #FFE3EC;
+  --color-brand-sky-400: #FF8FB3;
+  --color-brand-sky-600: #E281A6;
+  --color-brand-sky-700: #C94F7C;
+  --color-brand-sky-900: #5E0F2B;
+  --color-brand-sky-950: #2E1B23;
+}
+
+.dark {
+  /* Brand Specifics */
+  --color-brand-primary: #FF8FB3;
+  --color-brand-secondary: #FFB6CF;
+  --color-brand-accent: #9A93FF;
+  --color-brand-background: #1A1015;
+  --color-brand-surface: #29171F;
+  --color-brand-text: #FFF8FA;
+  --color-brand-border: #402733;
+
+  /* Slate Scale */
+  --color-brand-slate-50: #1A1015;
+  --color-brand-slate-100: #211118;
+  --color-brand-slate-200: #402733;
+  --color-brand-slate-300: #543444;
+  --color-brand-slate-400: #B793A2;
+  --color-brand-slate-500: #E5C2D0;
+  --color-brand-slate-600: #FFF8FA;
+  --color-brand-slate-700: #402733;
+  --color-brand-slate-800: #29171F;
+  --color-brand-slate-900: #1A1015;
+  --color-brand-slate-950: #12090E;
+
+  /* Blue Scale */
+  --color-brand-blue-50: #29171F;
+  --color-brand-blue-100: #402733;
+  --color-brand-blue-200: #543444;
+  --color-brand-blue-300: #882246;
+  --color-brand-blue-400: #C94F7C;
+  --color-brand-blue-500: #FFB6CF;
+  --color-brand-blue-600: #FF8FB3;
+  --color-brand-blue-700: #FFACC5;
+  --color-brand-blue-800: #FFD0E0;
+  --color-brand-blue-900: #FFF1F5;
+  --color-brand-blue-950: #FFF8FA;
+
+  /* Indigo & Violet Accent */
+  --color-brand-indigo-50: #211938;
+  --color-brand-indigo-100: #2E2554;
+  --color-brand-indigo-500: #B4ADFF;
+  --color-brand-indigo-600: #9A93FF;
+  --color-brand-indigo-700: #B4ADFF;
+  --color-brand-indigo-950: #FFF8FA;
+
+  --color-brand-violet-50: #211938;
+  --color-brand-violet-100: #2E2554;
+  --color-brand-violet-500: #B4ADFF;
+  --color-brand-violet-600: #9A93FF;
+  --color-brand-violet-700: #B4ADFF;
+
+  /* Sky Scale */
+  --color-brand-sky-50: #29171F;
+  --color-brand-sky-100: #402733;
+  --color-brand-sky-400: #FF8FB3;
+  --color-brand-sky-600: #E281A6;
+  --color-brand-sky-700: #FFACC5;
+  --color-brand-sky-900: #FFB6CF;
+  --color-brand-sky-950: #1A1015;
+}
+
 @theme {
     --font-blackopsone: "Black Ops One", system-ui;
     
-    --color-primary: #2563EB;
+    --color-primary: var(--color-brand-primary);
     --color-success: #22C55E;
     --color-warning: #F59E0B;
     --color-danger: #EF4444;
 
-    --color-background: #F8FAFC;
-    --color-card: #FFFFFF;
+    --color-background: var(--color-brand-background);
+    --color-card: var(--color-brand-surface);
 
-    --color-text-dark: #0F172A;
-    --color-text-gray: #64748B;
+    --color-text-dark: var(--color-brand-text);
+    --color-text-gray: var(--color-brand-slate-500);
+
+    /* Overrides for default Tailwind color families to apply the design system dynamically */
+    --color-slate-50: var(--color-brand-slate-50);
+    --color-slate-100: var(--color-brand-slate-100);
+    --color-slate-200: var(--color-brand-slate-200);
+    --color-slate-300: var(--color-brand-slate-300);
+    --color-slate-400: var(--color-brand-slate-400);
+    --color-slate-500: var(--color-brand-slate-500);
+    --color-slate-600: var(--color-brand-slate-600);
+    --color-slate-700: var(--color-brand-slate-700);
+    --color-slate-800: var(--color-brand-slate-800);
+    --color-slate-900: var(--color-brand-slate-900);
+    --color-slate-950: var(--color-brand-slate-950);
+
+    --color-blue-50: var(--color-brand-blue-50);
+    --color-blue-100: var(--color-brand-blue-100);
+    --color-blue-200: var(--color-brand-blue-200);
+    --color-blue-300: var(--color-brand-blue-300);
+    --color-blue-400: var(--color-brand-blue-400);
+    --color-blue-500: var(--color-brand-blue-500);
+    --color-blue-600: var(--color-brand-blue-600);
+    --color-blue-700: var(--color-brand-blue-700);
+    --color-blue-800: var(--color-brand-blue-800);
+    --color-blue-900: var(--color-brand-blue-900);
+    --color-blue-950: var(--color-brand-blue-950);
+
+    --color-indigo-50: var(--color-brand-indigo-50);
+    --color-indigo-100: var(--color-brand-indigo-100);
+    --color-indigo-500: var(--color-brand-indigo-500);
+    --color-indigo-600: var(--color-brand-indigo-600);
+    --color-indigo-700: var(--color-brand-indigo-700);
+    --color-indigo-950: var(--color-brand-indigo-950);
+
+    --color-violet-50: var(--color-brand-violet-50);
+    --color-violet-100: var(--color-brand-violet-100);
+    --color-violet-500: var(--color-brand-violet-500);
+    --color-violet-600: var(--color-brand-violet-600);
+    --color-violet-700: var(--color-brand-violet-700);
+
+    --color-sky-50: var(--color-brand-sky-50);
+    --color-sky-100: var(--color-brand-sky-100);
+    --color-sky-400: var(--color-brand-sky-400);
+    --color-sky-600: var(--color-brand-sky-600);
+    --color-sky-700: var(--color-brand-sky-700);
+    --color-sky-900: var(--color-brand-sky-900);
+    --color-sky-950: var(--color-brand-sky-950);
+}
+
+/* Redefine light mode white surface elements like cards, dropdowns, and sidebar panels */
+.bg-white {
+  background-color: var(--color-brand-surface) !important;
+}
+
+.dark .bg-white {
+  background-color: var(--color-brand-surface) !important;
+}
+
+/* Ensure focus rings and primary shadows match the brand colors */
+.shadow-blue-600\/30 {
+  --tw-shadow-color: rgba(201, 79, 124, 0.3) !important;
+}
+.shadow-blue-600\/40 {
+  --tw-shadow-color: rgba(201, 79, 124, 0.4) !important;
+}
+.shadow-blue-500\/30 {
+  --tw-shadow-color: rgba(201, 79, 124, 0.3) !important;
+}
+.dark .shadow-blue-600\/30 {
+  --tw-shadow-color: rgba(255, 143, 179, 0.3) !important;
 }

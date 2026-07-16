@@ -44,12 +44,12 @@ const BarChartCard = ({ data }) => {
             <CartesianGrid strokeDasharray="3 3" stroke={isDarkMode ? '#334155' : '#F1F5F9'} vertical={false} />
             <XAxis dataKey="month" tick={{ fontSize: 11, fill: isDarkMode ? '#64748B' : '#94A3B8', fontWeight: 500 }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 11, fill: isDarkMode ? '#64748B' : '#94A3B8' }} axisLine={false} tickLine={false} allowDecimals={false} />
-            <Tooltip content={<CustomTooltip />} cursor={{ fill: isDarkMode ? '#1E293B' : '#EFF6FF', radius: 6 }} />
+            <Tooltip content={<CustomTooltip />} cursor={{ fill: isDarkMode ? '#29171F' : '#FDEEF2', radius: 6 }} />
             <Bar dataKey="count" radius={[6, 6, 0, 0]} animationDuration={800} animationBegin={100}>
               {data.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
-                  fill={entry.count === maxCount ? (isDarkMode ? '#3B82F6' : '#1D4ED8') : (isDarkMode ? '#334155' : '#BFDBFE')}
+                  fill={entry.count === maxCount ? (isDarkMode ? '#FF8FB3' : '#C94F7C') : (isDarkMode ? '#402733' : '#F2D8E2')}
                 />
               ))}
             </Bar>

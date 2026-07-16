@@ -49,8 +49,8 @@ const RevenueChartCard = ({ data }) => {
           <AreaChart data={data} margin={{ top: 8, right: 4, left: -10, bottom: 0 }}>
             <defs>
               <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#22C55E" stopOpacity={isDarkMode ? 0.18 : 0.25} />
-                <stop offset="95%" stopColor="#22C55E" stopOpacity={0.02} />
+                <stop offset="5%" stopColor="#C94F7C" stopOpacity={isDarkMode ? 0.18 : 0.25} />
+                <stop offset="95%" stopColor="#C94F7C" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke={isDarkMode ? '#334155' : '#F1F5F9'} vertical={false} />
@@ -60,11 +60,11 @@ const RevenueChartCard = ({ data }) => {
             <Area
               type="monotone"
               dataKey="revenue"
-              stroke="#22C55E"
+              stroke="#C94F7C"
               strokeWidth={2.5}
               fill="url(#revenueGrad)"
-              dot={{ fill: '#22C55E', strokeWidth: 2, stroke: isDarkMode ? '#1E293B' : '#fff', r: 4 }}
-              activeDot={{ r: 6, fill: '#16A34A', stroke: isDarkMode ? '#1E293B' : '#fff', strokeWidth: 2 }}
+              dot={{ fill: '#C94F7C', strokeWidth: 2, stroke: isDarkMode ? '#29171F' : '#FDEEF2', r: 4 }}
+              activeDot={{ r: 6, fill: '#A83860', stroke: isDarkMode ? '#29171F' : '#FDEEF2', strokeWidth: 2 }}
               animationDuration={900}
             />
           </AreaChart>

@@ -15,10 +15,10 @@ const renderActiveShape = (props) => {
   } = props;
   return (
     <g>
-      <text x={cx} y={cy - 10} textAnchor="middle" fill={isDarkMode ? '#F1F5F9' : '#0F172A'} style={{ fontSize: 24, fontWeight: 700 }}>
+      <text x={cx} y={cy - 10} textAnchor="middle" fill={isDarkMode ? '#FFF8FA' : '#2E1B23'} style={{ fontSize: 24, fontWeight: 700 }}>
         {value}
       </text>
-      <text x={cx} y={cy + 16} textAnchor="middle" fill={isDarkMode ? '#94A3B8' : '#64748B'} style={{ fontSize: 12 }}>
+      <text x={cx} y={cy + 16} textAnchor="middle" fill={isDarkMode ? '#B793A2' : '#8C6A7A'} style={{ fontSize: 12 }}>
         {payload.name}
       </text>
       <Sector cx={cx} cy={cy} innerRadius={innerRadius} outerRadius={outerRadius + 8} startAngle={startAngle} endAngle={endAngle} fill={fill} />
